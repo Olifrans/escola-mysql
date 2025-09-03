@@ -1,6 +1,7 @@
 package com.senai.escola.Controller;
 
 import com.senai.escola.Models.Aluno;
+import com.senai.escola.Models.Professor;
 import com.senai.escola.Service.AlunoService;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,6 +38,22 @@ public class AlunoController {
     public Aluno buscaAlunoPorId(@PathVariable Long id){
         return alunoService.buscarAlunoId(id);
     }
+
+
+
+    @PutMapping("/{id}")
+    public Aluno atualizarProfessores(@PathVariable Long id, @RequestBody Aluno novoAluno){
+
+        Aluno verificaAluno = alunoService.buscarAlunoId(id);
+        if (verificaAluno == null) return null;
+
+        verificaAluno.setNome(novoAluno.getNome());
+        verificaAluno.setEmail(novoAluno.getEmail());
+        verificaAluno.setTelefone(novoAluno.getTelefone());
+
+        return alunoService.salvarNovoAluno(verificaAluno);
+    }
+
 
 
 

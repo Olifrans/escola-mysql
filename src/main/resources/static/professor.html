@@ -1,68 +1,79 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lista de Professores</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista de Professores</title>
 
- <link rel="stylesheet" href="./professor.css">
-
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./professor.css">
 </head>
 <body>
 
 
-    
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container-fluid">
-
-    <a class="navbar-brand" href="./index.html">
-     <img style="width: 130px;" src="https://desenvolveitapevi.wordpress.com/wp-content/uploads/2016/02/logo-senai1.png" alt="">      
-    </a>
-
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="./index.html">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="./professor.html">Professor</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="./aluno.html">Aluno</a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-        </li>
-      </ul>
+<nav class="navbar navbar-expand-lg navbar-dark bg-danger py-2">
+    <!--<nav class="navbar navbar-expand-lg navbar-dark bg-danger">-->
+    <div class="container-fluid">
+        <a class="navbar-brand" href="./index.html">
+            <img style="width: 130px;" src="https://desenvolveitapevi.wordpress.com/wp-content/uploads/2016/02/logo-senai1.png" alt="">
+        </a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link active" href="./index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="./professor.html">Professor</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="./aluno.html">Aluno</a>
+                </li>
+            </ul>
+        </div>
     </div>
-  </div>
 </nav>
 
+<div class="container mt-4">
+    <h1 class="mb-4 text-center">Professores Cadastrados</h1>
 
+    <!-- Formulário -->
+    <form id="professor-form" class="row g-3 mb-4">
+        <input type="hidden" id="professor-id" />
+        <div class="col-md-4">
+            <input type="text" id="nome" class="form-control" placeholder="Nome" required />
+        </div>
+        <div class="col-md-4">
+            <input type="email" id="email" class="form-control" placeholder="Email" required />
+        </div>
+        <div class="col-md-3">
+            <input type="text" id="telefone" class="form-control" placeholder="Telefone" required />
+        </div>
+        <div class="col-md-1 d-grid">
+            <button type="submit" class="btn btn-success">Salvar</button>
+        </div>
+    </form>
 
+    <!-- Tabela -->
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered text-center align-middle">
+            <thead class="table-primary">
+            <tr>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Telefone</th>
+                <th>Ações</th>
+            </tr>
+            </thead>
+            <tbody id="professor-tbody">
+            <!-- Dados vão aqui -->
+            </tbody>
+        </table>
+    </div>
+</div>
 
-
-  <div class="container">
-    <h1>Professores Cadastrados</h1>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Nome</th>
-          <th>Email</th>
-          <th>Telefone</th>
-        </tr>
-      </thead>
-      <tbody id="professor-tbody">
-        <!-- Os dados dos professores vão aparecer aqui -->
-      </tbody>
-    </table>
-  </div>
-
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="./professor.js"></script>
 </body>
 </html>
